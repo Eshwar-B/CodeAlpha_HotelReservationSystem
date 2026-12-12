@@ -39,11 +39,11 @@ public class Reservation {
     @Override
     public String toString() {
         return "Reservation{" +
-               "customerName='" + customerName + ''' +
+               "customerName='" + customerName + '\'' +
                ", roomNumber=" + roomNumber +
-               ", roomType='" + roomType + ''' +
-               ", checkInDate='" + checkInDate + ''' +
-               ", checkOutDate='" + checkOutDate + ''' +
+               ", roomType='" + roomType + '\'' +
+               ", checkInDate='" + checkInDate + '\'' +
+               ", checkOutDate='" + checkOutDate + '\'' +
                '}';
     }
 }
