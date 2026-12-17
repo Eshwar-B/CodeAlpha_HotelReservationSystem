@@ -1,8 +1,12 @@
 package com.github.codealpha;
 
+/**
+ * Represents a hotel room with its category, occupancy status and current
+ * reservation details. Immutable room number/type; mutable reservation state.
+ */
 public class Room {
     private int roomNumber;
-    private String roomType;
+    private String roomType; // Standard, Deluxe, Suite
     private boolean reserved;
     private String customerName;
     private String checkInDate;
@@ -38,7 +42,7 @@ public class Room {
     }
 
     public void setCustomerName(String customerName) {
-        this.customerName = customerName;
+        this.customerName = customerName == null ? "" : customerName;
     }
 
     public String getCheckInDate() {
@@ -46,7 +50,7 @@ public class Room {
     }
 
     public void setCheckInDate(String checkInDate) {
-        this.checkInDate = checkInDate;
+        this.checkInDate = checkInDate == null ? "" : checkInDate;
     }
 
     public String getCheckOutDate() {
@@ -54,12 +58,22 @@ public class Room {
     }
 
     public void setCheckOutDate(String checkOutDate) {
-        this.checkOutDate = checkOutDate;
+        this.checkOutDate = checkOutDate == null ? "" : checkOutDate;
+    }
+
+    /**
+     * Release the room back to available state (used on cancellation).
+     */
+    public void release() {
+        this.reserved = false;
+        this.customerName = "";
+        this.checkInDate = "";
+        this.checkOutDate = "";
     }
 
     @Override
     public String toString() {
-        return "Room " + roomNumber + " (" + roomType + ") - " + 
+        return "Room " + roomNumber + " (" + roomType + ") - " +
                (reserved ? "Reserved: " + customerName : "Available");
     }
 }

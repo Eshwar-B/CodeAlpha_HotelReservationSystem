@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeAlpha Hotel Reservation System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+    <div class="container header-inner">
+        <div class="brand">🏨 CodeAlpha Hotel</div>
+        <nav class="nav-links">
+            <a href="#dashboard" class="nav-link active" data-nav="dashboard">Dashboard</a>
+            <a href="#rooms" class="nav-link" data-nav="rooms">Rooms</a>
+            <a href="#book" class="nav-link" data-nav="book">Book a Room</a>
+            <a href="#reservations" class="nav-link" data-nav="reservations">My Reservations</a>
+        </nav>
+        <div class="status-chip" id="statusChip">Loading&hellip;</div>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="page active">
+        <h1>Hotel Dashboard</h1>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="statTotalRooms">-</div>
+                <div class="stat-label">Total Rooms</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statOccupied">-</div>
+                <div class="stat-label">Occupied</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statAvailable">-</div>
+                <div class="stat-label">Available</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statOccupancy">-</div>
+                <div class="stat-label">Occupancy Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statReservations">-</div>
+                <div class="stat-label">Active Reservations</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statRevenue">-</div>
+                <div class="stat-label">Total Revenue</div>
+            </div>
+        </div>
+        <div class="alert alert-info" id="dashboardWelcome">
+            Welcome to the CodeAlpha Hotel Reservation System. Use the navigation to browse rooms,
+            check availability, and make a booking. All payments are simulated&mdash;no real money is processed.
+        </div>
+    </section>
+
+    <!-- Rooms -->
+    <section id="rooms" class="page">
+        <h1>Room Listings</h1>
+        <div class="filters">
+            <button class="filter-btn active" data-category="all">All Categories</button>
+            <button class="filter-btn" data-category="Standard">Standard</button>
+            <button class="filter-btn" data-category="Deluxe">Deluxe</button>
+            <button class="filter-btn" data-category="Suite">Suite</button>
+        </div>
+        <div class="room-grid" id="roomGrid">
+            <!-- rooms injected here -->
+        </div>
+        <div id="roomEmpty" class="empty-state" style="display:none;">
+            <p>No rooms match the selected category.</p>
+        </div>
+    </section>
+
+    <!-- Book -->
+    <section id="book" class="page">
+        <h1>Book a Room</h1>
+        <div class="card">
+            <form id="bookForm" novalidate>
+                <div class="form-row">
+                    <label>Customer Name <span class="req">*</span></label>
+                    <input type="text" id="name" placeholder="e.g. John Doe" required>
+                </div>
+                <div class="form-row">
+                    <label>Room Number <span class="req">*</span></label>
+                    <input type="number" id="roomNumber" min="1" placeholder="e.g. 101" required>
+                    <span id="roomTypeHint" class="hint"></span>
+                </div>
+                <div class="form-row">
+                    <label>Check-in Date <span class="req">*</span></label>
+                    <input type="date" id="checkIn" required>
+                </div>
+                <div class="form-row">
+                    <label>Check-out Date <span class="req">*</span></label>
+                    <input type="date" id="checkOut" required>
+                </div>
+                <div class="form-row">
+                    <label>Payment Method <span class="req">*</span></label>
+                    <select id="paymentMethod">
+                        <option value="Cash">Cash</option>
+                        <option value="Card">Card</option>
+                        <option value="UPI">UPI</option>
+                    </select>
+                    <p class="note">Simulated payment only&mdash;no real transaction is processed.</p>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" id="bookBtn">Check Price &amp; Book</button>
+            </form>
+            <div id="bookResult" class="result-box" style="display:none;"></div>
+        </div>
+    </section>
+
+    <!-- Reservations -->
+    <section id="reservations" class="page">
+        <h1>My Reservations</h1>
+        <div class="card">
+            <table id="resTable">
+                <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Customer</th>
+                    <th>Room</th>
+                    <th>Type</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                    <th>Nights</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody id="resTableBody">
+                <!-- rows injected here -->
+                </tbody>
+            </table>
+            <div id="resEmpty" class="empty-state" style="display:none;">
+                <p>No active reservations found.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="app-footer">
+    <div class="container">
+        <p>&copy; 2026 CodeAlpha Java Internship &mdash; Hotel Reservation System. Educational demo; payments simulated.</p>
+    </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

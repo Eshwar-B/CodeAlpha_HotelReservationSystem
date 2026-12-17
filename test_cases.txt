@@ -1,0 +1,11 @@
+Test 1: Add valid reservation - John Doe, Room 101, Deluxe, future dates
+Test 2: Add reservation with past date - should fail
+Test 3: Add reservation with same check-in/check-out - should fail
+Test 4: Add reservation with check-in after check-out - should fail
+Test 5: Add reservation for non-existent room - should fail
+Test 6: Add overlapping reservation for same room - should fail
+Test 7: View reservations after booking
+Test 8: View room status
+Test 9: Check availability of available room
+Test 10: Cancel reservation
+Test 11: Verify data persistence - reservations saved to CSV
